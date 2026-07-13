@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Launchpad Banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* The Launchpad brand (group gold) */
+    --brand: #b45309;
+    --brand-bright: #e6a23d;
+    --brand-border: #f0dfc0;
+    --text-primary: #1f2430;
+    --text-secondary: #6b7280;
+    --r: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    padding: 3px;
+  }
+  .banner {
+    height: 196px;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--r);
+    background: linear-gradient(120deg, #fffbf2 0%, #fbf0da 100%);
+    padding: 24px 28px 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand-bright), #f59e0b);
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin-top: 7px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    max-width: 640px;
+  }
+  .ask {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand);
+    min-width: 0;
+  }
+  .ask .point { font-size: 17px; }
+  @media (max-width: 700px) {
+    .banner { padding: 20px 20px 18px; }
+    h1 { font-size: 22px; }
+    .sub { font-size: 13.5px; }
+    .ask { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="eyebrow">The Launchpad</div>
+    <h1>Welcome aboard.</h1>
+    <p class="sub">This is your space to ask questions, learn how ACME really works, and meet others starting their journey. You don't need to know everything. You work it out here, together.</p>
+    <div class="ask">Stuck on something? Post it in the newsfeed, no question is too small <span class="point">👉</span></div>
+  </div>
+</body>
+</html>
